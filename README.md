@@ -20,12 +20,7 @@ Milestone 2 (planning). No application code yet. The plan, the client's original
 - [Milestone 2 plan and architecture (PDF)](docs/Gautham_Siva_M2_Recipe_Checker_Final.pdf)
 - [Original client brief (PDF)](docs/mtm6302-milestone-1-WONG0389.pdf)
 - [Communication log](docs/communication-log.md)
-- Wireframes: narrow and wide screen layouts are in Section 3 of the plan PDF.
 
 ## Built with
 
 HTML, CSS and JavaScript. No frameworks and no backend.
-
-## Image credits
-
-Added when the images are chosen.
