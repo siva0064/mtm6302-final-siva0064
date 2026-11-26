@@ -10,9 +10,9 @@ Rules from the course: if the client does not answer a question within 24 hours,
 
 ## First contact
 
-- Date and time sent: [fill in]
+- Date and time sent: 11/26/2026
 - What I said: introduced myself and confirmed my understanding of the brief.
-- Response and when: [fill in, or "no response as of (date, time)"]
+- Response and when: N/A
 
 ## Questions for the client
 
