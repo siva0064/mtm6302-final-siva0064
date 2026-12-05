@@ -7,7 +7,41 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    
+
+    <a class="skip link" href="#main">Skip to Main Content</a>
+
+    <header class="site-header">
+        <p class="site-title">Recipe Finder</p>
+        <nav aria-label="Main">
+
+            <button type="button" data-action="show-view" data-view="home" aria-current="page">Home</button>
+            <button type="button" data-action="show-view" data-view="favourites">Favourites</button>
+
+        </nav>
+    </header>
+
+    <div id="status" class="status" role="status"></div>
+
+    <main id="main" tabindex="-1">
+
+        <section id="view-home" class="view" aria-labelledby="home-heading">
+            <h1 id="home-heading">What's cooking, good lookin'?</h1>
+        </section>
+
+        <section id="view-category" class="view" aria-labelledby="category-heading" hidden>
+             <h1 id="category-heading" tabindex="-1">Breakfast</h1>
+        </section>
+
+        <section id="view-recipe" class="view" aria-labelledby="recipe-heading" hidden>
+             <h1 id="recipe-heading" tabindex="-1">Pancakes</h1>
+        </section>
+
+        <section id="view-favourites" class="view" aria-labelledby="favourites-heading" hidden>
+             <h1 id="favourites-heading" tabindex="-1">Favourites</h1>
+        </section
+
+    </main>
+
     <script src="js/recipes.js"></script>
     <script src="js/app.js"></script> 
 
