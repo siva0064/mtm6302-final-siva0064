@@ -13,5 +13,3 @@
 
 // ===== 6. Startup =====
 
-// Temporary: confirms the file is linked
-console.log("app.js loaded");
