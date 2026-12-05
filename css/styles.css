@@ -1,4 +1,125 @@
 /* Temporary: confirms the stylesheet is linked */
+/* === Variables === */
+
+:root {
+    --cream: #fdf8f0;
+  --white: #ffffff;
+  --beige: #ecdcc6;
+  --brown: #3e2c23;
+  --pink: #f6d5d9;
+  --blue: #cfe3f0;
+  --focus: #1f5f8b;
+
+  --font-body: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+}
+
+/* ===== Base ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Keeps hidden views hidden, even if a later rule sets display */
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background-color: var(--cream);
+  color: var(--brown);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--brown);
+  border-radius: 0.5rem;
+  background-color: var(--white);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--beige);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* ===== Skip link ===== */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 0.5rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--white);
+  color: var(--brown);
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ===== Header and navigation ===== */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--pink);
+}
+
+.site-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.site-header nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Underline and weight, so the current tab isn't shown by colour alone */
+.site-header button[aria-current="page"] {
+  background-color: var(--blue);
+  font-weight: bold;
+  text-decoration: underline;
+}
+
+/* ===== Main layout ===== */
+main {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
 
 body {
     background-color: pink;
