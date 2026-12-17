@@ -154,5 +154,5 @@ const recipes = [
         "Bake for 15 to 20 minutes, turning once, until golden. Watch closely near the end."
     ]
   }
-
+  
 ];
