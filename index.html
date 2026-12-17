@@ -34,6 +34,7 @@
                 <img src="images/hero.jpg" alt="Plates and containers of salmon, shrimp, rice and vegetables." width="600" height="400">
             </div>
 
+        <p id="no-recipes" class="empty-message" hidden>No recipes available right now. Please try again later.</p>    
         <h2>Pick a category</h2>
             <ul class="category-grid">
                 <li><button type="button" class="category-card randomize-card" data-action="randomize" data-scope="all">Randomize</button></li>
@@ -154,16 +155,16 @@
             </div>
 
             <div class="button-row">
-                <button type="button" class="favourite-button" data-action="toggle-favourite"> Add to Favourites </button>
-                <button type="button" data-action="show-view" data-view="favourites"> Go to Favourites </button>
-                <button type="button" id="back-button" data-action="show-view" data-view="home"> Back </button>
+                <button type="button" class="favourite-button" data-action="toggle-favourite">Add to Favourites</button>
+                <button type="button" data-action="show-view" data-view="favourites">Go to Favourites</button>
+                <button type="button" id="back-button" data-action="show-view" data-view="home">Back</button>
             </div>
         </section>
 
         <section id="view-favourites" class="view" aria-labelledby="favourites-heading" hidden>
              <div class="view-header">
                 <h1 id="favourites-heading" tabindex="-1">Favourites</h1>
-                <button type="button" id="clear-favourites">Clear Favourites</button>
+                <button type="button" id="clear-favourites">Clear all Favourites</button>
              </div>
 
             <div class="button-row" role="group" aria-label="Filter by category">
@@ -175,7 +176,8 @@
                 <button type="button" data-action="filter" data-filter="snacks" aria-pressed="false">Snacks</button>
             </div>
 
-            <p id="favourites-empty" class="empty-message" hidden> You haven't saved any recipes yet! </p>
+            <p id="favourites-empty" class="empty-message" hidden>You haven't saved any recipes yet!</p>
+            <p id="filter-empty" class="empty-message" hidden>No favourite recipes found in this category.</p>
 
             <ul id="favourites-list" class="recipe-grid">
                 <li>

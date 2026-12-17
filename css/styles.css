@@ -135,11 +135,17 @@ main {
 }
 
 /* ===== Recipe cards ===== */
-.recipe-card li {
+.recipe-grid li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.recipe-card {
   display: flex;
   flex: 1;
   flex-direction: column;
-  padding: 0; 
+  padding: 0;
   overflow: hidden;
   text-align: left;
 }
@@ -245,6 +251,24 @@ button[aria-pressed="true"] {
 
 .recipe-details {
   margin-bottom: 1.5rem;
+}
+
+/* ===== Status messages ===== */
+.status:not(:empty) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  border-bottom: 3px solid var(--brown);
+  background-color: var(--blue);
+  font-weight: bold;
+  text-align: center;
+}
+
+.status[data-type="error"]:not(:empty) {
+  border-color: #9b1c1c;
+  background-color: var(--white);
+  color: #9b1c1c;
 }
 
 /* ===== Widescreen layout ===== */
