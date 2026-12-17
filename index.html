@@ -114,7 +114,7 @@
                 <img src="images/pancake.jpg" alt="A stack of pancakes topped with strawberries and syrup" width="600" height="400">
                 <div class="recipe-info">
                     <p>Fluffy pancakes for an easy weekend breakfast.</p>
-                    <d1 class="recipe-facts">
+                    <dl class="recipe-facts">
                         <dt>Category</dt>
                         <dd>Breakfast</dd>
                         <dt>Difficulty</dt>
@@ -123,7 +123,7 @@
                         <dd>10 minutes</dd>
                         <dt>Cooking time</dt>
                         <dd>15 minutes</dd>
-                    </d1>
+                    </dl>
                 </div>
             </div>
 
@@ -161,7 +161,32 @@
         </section>
 
         <section id="view-favourites" class="view" aria-labelledby="favourites-heading" hidden>
-             <h1 id="favourites-heading" tabindex="-1">Favourites</h1>
+             <div class="view-header">
+                <h1 id="favourites-heading" tabindex="-1">Favourites</h1>
+                <button type="button" id="clear-favourites">Clear Favourites</button>
+             </div>
+
+            <div class="button-row" role="group" aria-label="Filter by category">
+                <button type="button" data-action="filter" data-filter="all" aria-pressed="true">All</button>
+                <button type="button" data-action="filter" data-filter="breakfast" aria-pressed="false">Breakfast</button>
+                <button type="button" data-action="filter" data-filter="lunch" aria-pressed="false">Lunch</button>
+                <button type="button" data-action="filter" data-filter="dinner" aria-pressed="false">Dinner</button>
+                <button type="button" data-action="filter" data-filter="desserts" aria-pressed="false">Desserts</button>
+                <button type="button" data-action="filter" data-filter="snacks" aria-pressed="false">Snacks</button>
+            </div>
+
+            <p id="favourites-empty" class="empty-message" hidden> You haven't saved any recipes yet! </p>
+
+            <ul id="favourites-list" class="recipe-grid">
+                <li>
+                    <button type="button" class="recipe-card" data-action="show-view" data-view="recipe" data-id="macarons">
+                        <img src="images/macarons.jpg" alt="Colourful Macarons." width="600" height="400">
+                        <span class="card-name">Macarons</span>
+                        <span class="card-category">Desserts</span>
+                    </button>
+                    <button type="button" data-action="remove-favourite" data-id="macarons">Remove</button>
+                </li>
+            </ul>
         </section>
 
     </main>
