@@ -94,6 +94,18 @@ function handleClick(event) {
 
   const view = button.dataset.view;
 
+  if (button.id === "back-button") {
+    showView(previousView);
+  } else if (view === "recipe") {
+    openRecipe(button.dataset.id);
+  } else if (view === "category") {
+    renderCategory(button.dataset.id);
+    showView("category");
+  } else if (view === "home" || view === 'favourites') {
+    showView(view);
+  }
+  
+
   if (view === "category") {
     renderCategory(button.dataset.id);
     showView("category");
