@@ -120,3 +120,43 @@ main {
   margin: 0 auto;
   padding: 1rem;
 }
+
+/* ===== Card Grids ===== */
+.category-grid,
+.recipe-grid {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none; 
+}
+
+.recipe-grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); 
+}
+
+/* ===== Recipe cards ===== */
+.recipe-card li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0; 
+  overflow: hidden;
+  text-align: left;
+}
+
+.recipe-card img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.card-name {
+  padding: 0.75rem 0.75rem 0;
+  font-family: var(--font-heading);
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+.card-category {
+  padding: 0 0.75rem 0.75rem;
+}
