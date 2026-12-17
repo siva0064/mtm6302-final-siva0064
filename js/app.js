@@ -291,6 +291,7 @@ function handleClick(event) {
     handleRandomize(randomScope);
     return;
   }  if (action === "toggle-favourite") {
+        if (event.detail > 1) return;
     toggleFavourite(currentRecipeId);
     return;
   }
@@ -298,7 +299,9 @@ function handleClick(event) {
     toggleFavourite(button.dataset.id);
     favouritesHeading.focus();
     return;
-  }  if (action === "filter") {
+  }  
+  
+  if (action === "filter") {
     favouritesFilter = button.dataset.filter;
     renderFavourites();
     return;
