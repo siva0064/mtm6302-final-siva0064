@@ -15,6 +15,9 @@ let currentRecipeId = null;
 let randomScope = null;
 let lastRandomId = null;
 let messageTimer;
+const STORAGE_KEY = "mtm6302-recipe-finder-favourites";
+let favouriteIds = [];
+let favouritesSaved = false;
 
 // ===== 2. DOM elements =====
 const nav = document.querySelector(".site-header nav");
@@ -32,23 +35,96 @@ const ingredientList = document.querySelector(".recipe-details ul");
 const stepList = document.querySelector(".recipe-details ol");
 const randomizeAgain = document.querySelector("#randomize-again");
 const statusBox = document.querySelector("#status");
+const favouriteButtons = document.querySelectorAll(".favourite-button");
+const favouritesHeading = document.querySelector("#favourites-heading");
+const favouritesList = document.querySelector("#favourites-list");
+const favouritesEmpty = document.querySelector("#favourites-empty");
+const favouritesCleared = document.querySelector("#favourites-cleared");
+const clearButton = document.querySelector("#clear-favourites");
 
-// ===== 3. Storage =====
-// loadFavourites():
-//   read STORAGE_KEY
-//   if no key: return empty list, saved = false
-//   if unreadable or not a list of strings: return empty list, show error,
-//     and leave the stored value alone until the user makes a change
-//   else: keep only ids that match a recipe, saved = true
-// saveFavourites():
-//   write favouriteIds as JSON; return true, or false if it fails
-// addFavourite(id):
-//   if already saved, do nothing
-//   add id and save; if saving fails, undo
-// removeFavourite(id):
-//   remove id and save; if saving fails, undo
-// clearFavourites():
-//   set favouriteIds to empty and save; if saving fails, restore the list
+// ===== 3. Storage/Favourites =====
+function loadFavourites() {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (stored === null) return; // first visit
+
+    const ids = JSON.parse(stored);
+    favouriteIds = ids.filter(function (id) {
+      return recipes.some(function (recipe) {
+        return recipe.id === id;
+      });
+    });
+    favouritesSaved = true;
+  } catch (error) {
+    showMessage("Something went wrong. Please try again.", "error");
+  }
+}
+
+function saveFavourites(newIds) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(newIds));
+    favouriteIds = newIds;
+    favouritesSaved = true;
+    return true;
+  } catch (error) {
+    showMessage("Something went wrong. Please try again.", "error");
+    return false;
+  }
+}
+
+function toggleFavourite(id) {
+  const wasSaved = favouriteIds.includes(id);
+  let newIds;
+
+  if (wasSaved) {
+    newIds = favouriteIds.filter(function (savedId) {
+      return savedId !== id;
+    });
+  } else {
+    newIds = [...favouriteIds, id];
+  }
+
+  if (!saveFavourites(newIds)) return;
+
+  updateFavouriteButtons();
+  renderFavourites();
+  showMessage(wasSaved ? "Removed from Favourites." : "Added to Favourites!");
+}
+
+function handleClear() {
+  if (!confirm("Are you sure you want to clear all favourites?")) return;
+  if (!saveFavourites([])) return;
+
+  updateFavouriteButtons();
+  renderFavourites();
+  favouritesHeading.focus();
+  showMessage("Your Favourites list is empty.");
+}
+
+function updateFavouriteButtons() {
+  const isSaved = favouriteIds.includes(currentRecipeId);
+
+  favouriteButtons.forEach(function (button) {
+    button.textContent = isSaved ? "Remove from Favourites" : "Add to Favourites";
+  });
+}
+
+function renderFavourites() {
+  const saved = recipes.filter(function (recipe) {
+    return favouriteIds.includes(recipe.id);
+  });
+  renderRecipeCards(saved, favouritesList);
+
+  favouritesList.querySelectorAll("li").forEach(function (item, index) {
+    const recipe = saved[index];
+    item.insertAdjacentHTML("beforeend",
+      `<button type="button" data-action="remove-favourite" data-id="${recipe.id}" aria-label="Remove ${recipe.name}">Remove</button>`);
+  });
+
+  favouritesEmpty.hidden = saved.length > 0 || favouritesSaved;
+  favouritesCleared.hidden = saved.length > 0 || !favouritesSaved;
+  clearButton.hidden = saved.length === 0;
+}
 
 // ===== 4. Rendering =====
 function showView(name, moveFocus = true) {
@@ -140,6 +216,7 @@ function openRecipe(id, scope = null) {
   randomizeAgain.hidden = scope === null;
 
   renderRecipe(recipe);
+  updateFavouriteButton();
   showView("recipe");
 }
 
@@ -202,6 +279,14 @@ function handleClick(event) {
   if (action === "randomize-again") {
     handleRandomize(randomScope);
     return;
+  }  if (action === "toggle-favourite") {
+    toggleFavourite(currentRecipeId);
+    return;
+  }
+  if (action === "remove-favourite") {
+    toggleFavourite(button.dataset.id);
+    favouritesHeading.focus();
+    return;
   }
   if (action !== "show-view") return;
 
@@ -222,5 +307,8 @@ function handleClick(event) {
 // ===== 6. Startup =====
 nav.addEventListener("click", handleClick);
 main.addEventListener("click", handleClick);
+clearButton.addEventListener("click", handleClear);
+loadFavourites();
 renderHome();
+renderFavourites();
 showView("home", false);
