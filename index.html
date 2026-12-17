@@ -103,7 +103,61 @@
         </section>
 
         <section id="view-recipe" class="view" aria-labelledby="recipe-heading" hidden>
-             <h1 id="recipe-heading" tabindex="-1">Pancakes</h1>
+            <div class="recipe-top">
+                <div class="recipe-title">
+                   <h1 id="recipe-heading" tabindex="-1">Pancakes</h1>
+                   <div class="button-row">
+                    <button type="button" class="favourite-button" data-action="toggle-favourite">Add to Favourites</button>
+                    <button type="button" id="randomize-again" data-action="randomize-again">Don't like it? Randomize again</button>
+                   </div>
+                </div>
+                <img src="images/pancake.jpg" alt="A stack of pancakes topped with strawberries and syrup" width="600" height="400">
+                <div class="recipe-info">
+                    <p>Fluffy pancakes for an easy weekend breakfast.</p>
+                    <d1 class="recipe-facts">
+                        <dt>Category</dt>
+                        <dd>Breakfast</dd>
+                        <dt>Difficulty</dt>
+                        <dd>Easy</dd>
+                        <dt>Preparation time</dt>
+                        <dd>10 minutes</dd>
+                        <dt>Cooking time</dt>
+                        <dd>15 minutes</dd>
+                    </d1>
+                </div>
+            </div>
+
+            <div class="recipe-details">
+                <div>
+                    <h2>Ingredients</h2>
+                    <ul>
+                        <li>1 cup all-purpose flour</li>
+                        <li>1 tablespoon sugar</li>
+                        <li>2 teaspoons baking powder</li>
+                        <li>1/4 teaspoon salt</li>
+                        <li>3/4 cup milk</li>
+                        <li>1 egg</li>
+                        <li>2 tablespoons melted butter</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h2>Steps</h2>
+                    <ol>
+                        <li>Whisk the flour, sugar, baking powder and salt.</li>
+                        <li>Add the milk, egg and butter. Stir until just combined.</li>
+                        <li>Heat a lightly buttered pan over medium heat.</li>
+                        <li>Pour in 1/4 cup of batter for each pancake.</li>
+                        <li>Flip when bubbles form, then cook until golden.</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="button-row">
+                <button type="button" class="favourite-button" data-action="toggle-favourite"> Add to Favourites </button>
+                <button type="button" data-action="show-view" data-view="favourites"> Go to Favourites </button>
+                <button type="button" id="back-button" data-action="show-view" data-view="home"> Back </button>
+            </div>
         </section>
 
         <section id="view-favourites" class="view" aria-labelledby="favourites-heading" hidden>
