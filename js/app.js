@@ -18,6 +18,7 @@ let messageTimer;
 const STORAGE_KEY = "mtm6302-recipe-finder-favourites";
 let favouriteIds = [];
 let favouritesSaved = false;
+let favouritesFilter = "all";
 
 // ===== 2. DOM elements =====
 const nav = document.querySelector(".site-header nav");
@@ -41,6 +42,8 @@ const favouritesList = document.querySelector("#favourites-list");
 const favouritesEmpty = document.querySelector("#favourites-empty");
 const favouritesCleared = document.querySelector("#favourites-cleared");
 const clearButton = document.querySelector("#clear-favourites");
+const favouritesNoMatch = document.querySelector("#favourites-no-match");
+const filterButtons = document.querySelectorAll("[data-filter]");
 
 // ===== 3. Storage/Favourites =====
 function loadFavourites() {
@@ -113,16 +116,24 @@ function renderFavourites() {
   const saved = recipes.filter(function (recipe) {
     return favouriteIds.includes(recipe.id);
   });
-  renderRecipeCards(saved, favouritesList);
+  const shown = saved.filter(function (recipe) {
+    return favouritesFilter === "all" || recipe.category === favouritesFilter;
+  });
+  renderRecipeCards(shown, favouritesList);
 
   favouritesList.querySelectorAll("li").forEach(function (item, index) {
-    const recipe = saved[index];
+    const recipe = shown[index];
     item.insertAdjacentHTML("beforeend",
       `<button type="button" data-action="remove-favourite" data-id="${recipe.id}" aria-label="Remove ${recipe.name}">Remove</button>`);
   });
 
+  filterButtons.forEach(function (button) {
+    button.setAttribute("aria-pressed", button.dataset.filter === favouritesFilter);
+  });
+
   favouritesEmpty.hidden = saved.length > 0 || favouritesSaved;
   favouritesCleared.hidden = saved.length > 0 || !favouritesSaved;
+  favouritesNoMatch.hidden = saved.length === 0 || shown.length > 0;
   clearButton.hidden = saved.length === 0;
 }
 
@@ -216,7 +227,7 @@ function openRecipe(id, scope = null) {
   randomizeAgain.hidden = scope === null;
 
   renderRecipe(recipe);
-  updateFavouriteButton();
+  updateFavouriteButtons();
   showView("recipe");
 }
 
@@ -286,6 +297,10 @@ function handleClick(event) {
   if (action === "remove-favourite") {
     toggleFavourite(button.dataset.id);
     favouritesHeading.focus();
+    return;
+  }  if (action === "filter") {
+    favouritesFilter = button.dataset.filter;
+    renderFavourites();
     return;
   }
   if (action !== "show-view") return;
