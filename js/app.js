@@ -13,6 +13,8 @@ let currentView = "home";
 let previousView = "home";
 let currentRecipeId = null;
 let randomScope = null;
+let lastRandomId = null;
+let messageTimer;
 
 // ===== 2. DOM elements =====
 const nav = document.querySelector(".site-header nav");
@@ -29,6 +31,7 @@ const recipeFacts = document.querySelectorAll(".recipe-facts dd");
 const ingredientList = document.querySelector(".recipe-details ul");
 const stepList = document.querySelector(".recipe-details ol");
 const randomizeAgain = document.querySelector("#randomize-again");
+const statusBox = document.querySelector("#status");
 
 // ===== 3. Storage =====
 // loadFavourites():
@@ -140,10 +143,67 @@ function openRecipe(id, scope = null) {
   showView("recipe");
 }
 
+function showMessage(text, type = "success") {
+  statusBox.textContent = text;
+  statusBox.dataset.type = type;
+
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(function () {
+    statusBox.textContent = "";
+  }, 4000);
+}
+
 // ===== 5. Event handlers =====
+function getRecipePool(scope) {
+  if (scope === "all") return recipes;
+
+  return recipes.filter(function (recipe) {
+    return recipe.category === scope;
+  });
+}
+
+function pickRandomRecipe(pool) {
+  if (pool.length === 1) return pool[0];
+
+  const choices = pool.filter(function (recipe) {
+    return recipe.id !== lastRandomId;
+  });
+  const index = Math.floor(Math.random() * choices.length);
+  return choices[index];
+}
+
+function handleRandomize(scope) {
+  const pool = getRecipePool(scope);
+
+  if (pool.length === 0) {
+    showMessage("No recipes available right now. Please try again later.", "error");
+    return;
+  }
+
+  const recipe = pickRandomRecipe(pool);
+  lastRandomId = recipe.id;
+  openRecipe(recipe.id, scope);
+
+  if (pool.length === 1) {
+    showMessage("This is the only recipe in this category.");
+  }
+}
+
 function handleClick(event) {
   const button = event.target.closest("[data-action]");
-  if (!button || button.dataset.action !== "show-view") return;
+  if (!button) return;
+
+  const action = button.dataset.action;
+
+  if (action === "randomize") {
+    handleRandomize(button.dataset.scope);
+    return;
+  }
+  if (action === "randomize-again") {
+    handleRandomize(randomScope);
+    return;
+  }
+  if (action !== "show-view") return;
 
   const view = button.dataset.view;
 
@@ -152,14 +212,6 @@ function handleClick(event) {
   } else if (view === "recipe") {
     openRecipe(button.dataset.id);
   } else if (view === "category") {
-    renderCategory(button.dataset.id);
-    showView("category");
-  } else if (view === "home" || view === 'favourites') {
-    showView(view);
-  }
-
-
-  if (view === "category") {
     renderCategory(button.dataset.id);
     showView("category");
   } else if (view === "home" || view === "favourites") {
