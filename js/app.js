@@ -1,5 +1,4 @@
 // Application logic for Recipe Finder.
-// Pseudocode only for Milestone 3. No behaviour is implemented yet.
 
 // ===== 1. State =====
 const categories = {
@@ -10,6 +9,11 @@ const categories = {
   snacks: "Snacks"
 };
 
+let currentView = "home";
+let previousView = "home";
+let currentRecipeId = null;
+let randomScope = null;
+
 // ===== 2. DOM elements =====
 const nav = document.querySelector(".site-header nav");
 const main = document.querySelector("#main");
@@ -18,6 +22,13 @@ const categoryList = document.querySelector("#view-category .recipe-grid");
 const categoryHeading = document.querySelector("#category-heading");
 const categoryRandomize = document.querySelector("#category-randomize");
 const noRecipes = document.querySelector("#no-recipes");
+const recipeHeading = document.querySelector("#recipe-heading");
+const recipeImage = document.querySelector(".recipe-top img");
+const recipeDescription = document.querySelector(".recipe-info p");
+const recipeFacts = document.querySelectorAll(".recipe-facts dd");
+const ingredientList = document.querySelector(".recipe-details ul");
+const stepList = document.querySelector(".recipe-details ol");
+const randomizeAgain = document.querySelector("#randomize-again");
 
 // ===== 3. Storage =====
 // loadFavourites():
@@ -38,6 +49,7 @@ const noRecipes = document.querySelector("#no-recipes");
 
 // ===== 4. Rendering =====
 function showView(name, moveFocus = true) {
+  currentView = name;  
   document.querySelectorAll(".view").forEach(function (view) {
     view.hidden = view.id !== `view-${name}`;
   });
@@ -87,6 +99,47 @@ function renderCategory(categoryId) {
   renderRecipeCards(matches, categoryList);
 }
 
+
+function renderRecipe(recipe) {
+  recipeHeading.textContent = recipe.name;
+  recipeImage.src = recipe.image;
+  recipeImage.alt = recipe.imageAlt;
+  recipeDescription.textContent = recipe.description;
+
+  const difficulty = recipe.difficulty.charAt(0).toUpperCase() + recipe.difficulty.slice(1);
+  recipeFacts[0].textContent = categories[recipe.category];
+  recipeFacts[1].textContent = difficulty;
+  recipeFacts[2].textContent = `${recipe.prepMinutes} minutes`;
+  recipeFacts[3].textContent = `${recipe.cookMinutes} minutes`;
+
+  ingredientList.innerHTML = "";
+  recipe.ingredients.forEach(function (ingredient) {
+    ingredientList.innerHTML += `<li>${ingredient.quantity} ${ingredient.name}</li>`;
+  });
+
+  stepList.innerHTML = "";
+  recipe.steps.forEach(function (step) {
+    stepList.innerHTML += `<li>${step}</li>`;
+  });
+}
+
+function openRecipe(id, scope = null) {
+  const recipe = recipes.find(function (item) {
+    return item.id === id;
+  });
+  if (!recipe) return;
+
+  if (currentView !== "recipe") {
+    previousView = currentView;
+  }
+  currentRecipeId = recipe.id;
+  randomScope = scope;
+  randomizeAgain.hidden = scope === null;
+
+  renderRecipe(recipe);
+  showView("recipe");
+}
+
 // ===== 5. Event handlers =====
 function handleClick(event) {
   const button = event.target.closest("[data-action]");
@@ -104,7 +157,7 @@ function handleClick(event) {
   } else if (view === "home" || view === 'favourites') {
     showView(view);
   }
-  
+
 
   if (view === "category") {
     renderCategory(button.dataset.id);
