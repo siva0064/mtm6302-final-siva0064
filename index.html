@@ -26,7 +26,62 @@
     <main id="main" tabindex="-1">
 
         <section id="view-home" class="view" aria-labelledby="home-heading">
-            <h1 id="home-heading" tabindex="-1">What's cooking, good lookin'?</h1>
+            <div class="hero">
+                <div>
+                    <h1 id="home-heading" tabindex="-1">What's cookin'?</h1>
+                    <p>Browse by category, or let Recipe Finder pick something for you.</p>
+                </div>
+                <img src="images/hero.jpg" alt="A table spread with home-cooked dishes" width="600" height="400">
+            </div>
+
+        <h2>Pick a category</h2>
+            <ul class="category-grid">
+                <li><button type="button" class="category-card randomize-card" data-action="randomize" data-scope="all">Randomize</button></li>
+                <li><button type="button" class="category-card" data-action="show-view" data-view="category" data-id="breakfast">Breakfast</button></li>
+                <li><button type="button" class="category-card" data-action="show-view" data-view="category" data-id="lunch">Lunch</button></li>
+                <li><button type="button" class="category-card" data-action="show-view" data-view="category" data-id="dinner">Dinner</button></li>
+                <li><button type="button" class="category-card" data-action="show-view" data-view="category" data-id="desserts">Desserts</button></li>
+                <li><button type="button" class="category-card" data-action="show-view" data-view="category" data-id="snacks">Snacks</button></li>
+            </ul>
+
+                <h2>All recipes</h2>
+            <ul class="recipe-grid">
+                <li>
+                    <button type="button" class="recipe-card" data-action="show-view" data-view="recipe" data-id="pancakes">
+                        <img src="images/pancake.jpg" alt="A stack of pancakes" width="600" height="400">
+                        <span class="card-name">Pancakes</span>
+                        <span class="card-category">Breakfast</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="recipe-card" data-action="show-view" data-view="recipe" data-id="vegetable-stir-fry">
+                        <img src="images/veg-stir-fry.jpg" alt="Stir-fried vegetables in a pan" width="600" height="400">
+                        <span class="card-name">Vegetable Stir Fry</span>
+                        <span class="card-category">Lunch</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="recipe-card" data-action="show-view" data-view="recipe" data-id="chicken-alfredo">
+                        <img src="images/chicken-alfredo.jpg" alt="A plate of chicken alfredo pasta" width="600" height="400">
+                        <span class="card-name">Chicken Alfredo</span>
+                        <span class="card-category">Dinner</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="recipe-card" data-action="show-view" data-view="recipe" data-id="macarons">
+                        <img src="images/macarons.jpg" alt="Colourful macarons" width="600" height="400">
+                        <span class="card-name">Macarons</span>
+                        <span class="card-category">Desserts</span>
+                    </button>
+                </li>
+                <li>
+                    <button type="button" class="recipe-card" data-action="show-view" data-view="recipe" data-id="homemade-potato-chips">
+                        <img src="images/potato-chips.jpg" alt="A bowl of potato chips" width="600" height="400">
+                        <span class="card-name">Homemade Potato Chips</span>
+                        <span class="card-category">Snacks</span>
+                    </button>
+                </li>
+            </ul>
         </section>
 
         <section id="view-category" class="view" aria-labelledby="category-heading" hidden>
